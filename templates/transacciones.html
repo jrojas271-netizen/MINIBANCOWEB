@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transacciones | Banco Area Andina</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}" />
+</head>
+
+<body>
+  <header>
+    <h1>Banco Area Andina</h1>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Clientes</a></li>
+        <li><a href="{{ url_for('cuentas') }}">Cuentas</a></li>
+        <li><a href="{{ url_for('transacciones') }}">Transacciones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="formulario">
+      <h2>Transacciones Bancarias</h2>
+      <form method="post" action="{{ url_for('transacciones') }}">
+        <label for="id_cuenta">ID de Cuenta</label>
+        <input type="number" id="id_cuenta" name="id_cuenta" required />
+
+        <label for="tipo">Tipo de Transacción</label>
+        <select id="tipo" name="tipo">
+          <option value="Consignacion">Consignación</option>
+          <option value="Retiro">Retiro</option>
+        </select>
+
+        <label for="valor">Valor</label>
+        <input type="number" id="valor" name="valor" step="0.01" required />
+
+        <button type="submit">Procesar</button>
+      </form>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="mensajes">
+            {% for msg in messages %}
+              <li>{{ msg }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+    </section>
+
+    <section class="visualizacion-datos">
+      <h2>Resumen de Cuentas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in cuentas %}
+          <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>${{ "%.2f"|format(c[2]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
